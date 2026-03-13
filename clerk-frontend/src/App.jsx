@@ -13,20 +13,21 @@ import Layout from "./layouts/Layout";
 
 //Retrieval between Full Stack Established
 function ClerkDashboard() {
+  const { userId, getToken } = useAuth();
+  const [booked, setBookings] = useState([]);
+  // const [searchTerm, setSearchTerm] = useState("");
+  const [searchTermRetrieval, setSearchTermRetrieval] = useState("");
   const {
     data: bookings,
     //error, //can be disabled for production
     // loading, //can be disabled for production
-    searchTerm,
-    setSearchTerm,
+    // searchTerm,
+    // setSearchTerm,
     currentPage,
     setCurrentPage,
     totalPages,
     refetch,
   } = useApiFetchWithSearch("/api/bookings", {}, 5);
-  const { userId, getToken } = useAuth();
-  const [booked, setBookings] = useState([]);
-  const [searchTermRetrieval, setSearchTermRetrieval] = useState("");
   //const navigate = useNavigate(); //enable if manual logout
   
   //intermediate- manual logout
@@ -103,6 +104,7 @@ function ClerkDashboard() {
       //Error handle the res before showing data
       const data = await res.json();
       console.log("Protected response:", data);
+      console.log("State tracking", booked);
 
       setBookings(data)//save the res
       localStorage.removeItem("user");
@@ -218,6 +220,8 @@ function BaseSearchForm({ searchCallbackHandler }) {
   );
 }
 */
+
+
 
 //triggers after successful Clerk logging 
 function BaseNav () {
